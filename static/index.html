@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VN100 Linear Quant — Phương Trình Tuyến Tính & Tứ Phân Vị Ghép Nhóm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">ΣQ</div>
+      <div class="brand-text">
+        <h1>VN100 LINEAR QUANT <span class="badge-live" id="liveBadge"><span class="pulse-dot"></span> REALTIME LIVE</span></h1>
+        <p>Phân tích Định lượng Cổ phiếu VN100 • Hồi quy Tuyến tính <code>y = ax + b</code> &amp; Mẫu số liệu Ghép nhóm (Q1, Q2, Q3)</p>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="live-clock-box">
+        <span class="muted-label">Cập nhật lúc</span>
+        <strong id="lastUpdatedTime" class="mono">--:--:--</strong>
+      </div>
+      <div class="control-group">
+        <label for="refreshInterval">Tự động cập nhật:</label>
+        <select id="refreshInterval">
+          <option value="5000" selected>5 giây</option>
+          <option value="10000">10 giây</option>
+          <option value="30000">30 giây</option>
+          <option value="0">Tắt</option>
+        </select>
+      </div>
+      <button id="btnRefreshNow" class="btn btn-primary" title="Tải lại dữ liệu thực từ API ngay lập tức">
+        ⟳ Cập nhật ngay
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- SIDEBAR: VN100 STOCK PICKER -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-title-row">
+          <h2>Rổ VN100 (<span id="vn100Count">100</span>)</h2>
+          <span class="tag-source">SSI iBoard</span>
+        </div>
+        <input type="text" id="stockSearch" class="search-input" placeholder="Tìm mã hoặc tên công ty (VD: FPT, VCB, HPG)..." />
+        <div class="sort-row">
+          <button class="sort-btn active" data-sort="symbol">Mã A-Z</button>
+          <button class="sort-btn" data-sort="change_pct">% Thay đổi</button>
+          <button class="sort-btn" data-sort="total_vol">Khối lượng</button>
+        </div>
+      </div>
+      <div id="stockList" class="stock-list">
+        <div class="loading-placeholder">Đang tải danh sách 100 mã VN100 từ SSI...</div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-panel">
+      <!-- STOCK HERO BANNER -->
+      <section class="hero-card">
+        <div class="hero-left">
+          <div class="symbol-row">
+            <span id="heroSymbol" class="hero-symbol">FPT</span>
+            <span id="heroExchange" class="badge-exchange">HOSE</span>
+            <span id="heroSession" class="badge-session">--</span>
+            <span id="heroZoneBadge" class="badge-zone">--</span>
+          </div>
+          <div id="heroCompany" class="hero-company">Đang tải thông tin doanh nghiệp...</div>
+          <div class="hero-meta-row">
+            <span>ISIN: <code id="heroIsin">--</code></span>
+            <span>Sàn: <strong id="heroFloor" class="c-floor">--</strong></span>
+            <span>TC: <strong id="heroRef" class="c-ref">--</strong></span>
+            <span>Trần: <strong id="heroCeil" class="c-ceil">--</strong></span>
+            <span>Đơn vị giá: <strong>nghìn VNĐ</strong></span>
+          </div>
+        </div>
+
+        <div class="hero-price-box">
+          <div class="price-main-row">
+            <span id="heroPrice" class="hero-price">--</span>
+            <span id="heroChange" class="hero-change">--</span>
+          </div>
+          <div class="hero-sub-stats">
+            <span>Mở: <b id="heroOpen">--</b></span>
+            <span>Cao: <b id="heroHigh">--</b></span>
+            <span>Thấp: <b id="heroLow">--</b></span>
+            <span>KL: <b id="heroVol">--</b></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANALYSIS TOOLBAR -->
+      <section class="toolbar-card">
+        <div class="toolbar-group">
+          <span class="toolbar-label">Mốc thời gian (x, y):</span>
+          <div class="pill-group" id="timeframeBtns">
+            <button class="pill-btn" data-tf="1W">1 Tuần (1W)</button>
+            <button class="pill-btn active" data-tf="1M">1 Tháng (1M)</button>
+            <button class="pill-btn" data-tf="3M">3 Tháng (3M)</button>
+            <button class="pill-btn" data-tf="6M">6 Tháng (6M)</button>
+            <button class="pill-btn" data-tf="1Y">1 Năm (1Y)</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <label class="toolbar-label" for="resolutionSelect">Khung nến:</label>
+          <select id="resolutionSelect" class="select-compact">
+            <option value="AUTO" selected>Tự động (1D)</option>
+            <option value="1D">Theo ngày (1D)</option>
+            <option value="60">Theo giờ (1H)</option>
+            <option value="15">15 phút (15m)</option>
+          </select>
+
+          <label class="toolbar-label" for="numGroupsSelect">Số nhóm k:</label>
+          <select id="numGroupsSelect" class="select-compact">
+            <option value="4">4 nhóm</option>
+            <option value="5" selected>5 nhóm</option>
+            <option value="6">6 nhóm</option>
+            <option value="7">7 nhóm</option>
+            <option value="8">8 nhóm</option>
+            <option value="10">10 nhóm</option>
+          </select>
+
+          <label class="toolbar-label" for="priceFieldSelect">Biến giá y:</label>
+          <select id="priceFieldSelect" class="select-compact">
+            <option value="close" selected>Giá đóng cửa / Khớp (C)</option>
+            <option value="typical">Giá điển hình (H+L+C)/3</option>
+            <option value="hl2">Trung bình biên (H+L)/2</option>
+            <option value="ohlc4">Trung bình 4 giá (OHLC/4)</option>
+          </select>
+
+          <div class="pill-group" id="chartTypeBtns">
+            <button class="pill-btn active" data-ctype="candle">Nến Nhật</button>
+            <button class="pill-btn" data-ctype="line">Đường giá</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI STRIP -->
+      <section class="kpi-grid">
+        <div class="kpi-card kpi-equation">
+          <div class="kpi-title">Phương trình Tuyến tính (<span id="kpiTfLabel">1M</span>)</div>
+          <div id="kpiEquation" class="kpi-value mono accent-cyan">y = --</div>
+          <div id="kpiSlopeDesc" class="kpi-sub">--</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-title">Khoảng Q1 (25% Thấp)</div>
+          <div id="kpiQ1" class="kpi-value mono c-green">--</div>
+          <div id="kpiQ1Interval" class="kpi-sub">Nhóm chứa Q1: --</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-title">Trung Vị Q2 (Me - 50%)</div>
+          <div id="kpiQ2" class="kpi-value mono c-amber">--</div>
+          <div id="kpiQ2Interval" class="kpi-sub">Nhóm chứa Q2: --</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-title">Khoảng Q3 (75% Cao)</div>
+          <div id="kpiQ3" class="kpi-value mono c-rose">--</div>
+          <div id="kpiQ3Interval" class="kpi-sub">Nhóm chứa Q3: --</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-title">Đường Trung Bình (x̄)</div>
+          <div id="kpiMean" class="kpi-value mono c-teal">--</div>
+          <div id="kpiExactMean" class="kpi-sub">Trung bình cộng chính xác: --</div>
+        </div>
+      </section>
+
+      <!-- MAIN INTERACTIVE CHART -->
+      <section class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h3>Biểu Đồ Giá, Tuyến Tính, Hỗ Trợ / Kháng Cự &amp; Tứ Phân Vị (Q1, Q2, Q3, Trung Vị, Trung Bình)</h3>
+            <p id="chartSubtitle" class="chart-subtitle">Lăn chuột để thu phóng, nhấn giữ kéo ngang để trượt thời gian, di chuột để xem tọa độ (x, y) &amp; ŷ</p>
+          </div>
+          <div class="chart-tools-row">
+            <div class="zoom-controls">
+              <button id="btnZoomIn" class="zoom-btn" title="Phóng to (hoặc lăn chuột lên)">＋ Phóng to</button>
+              <button id="btnZoomOut" class="zoom-btn" title="Thu nhỏ (hoặc lăn chuột xuống)">－ Thu nhỏ</button>
+              <button id="btnPanLeft" class="zoom-btn" title="Trượt sang trái (quá khứ)">◀</button>
+              <button id="btnPanRight" class="zoom-btn" title="Trượt sang phải (gần nhất)">▶</button>
+              <button id="btnZoomReset" class="zoom-btn" title="Đặt lại toàn bộ khung nhìn">⟲ 100%</button>
+              <span id="zoomStatusLabel" class="zoom-status mono">100% • Toàn bộ</span>
+            </div>
+            <div class="layer-toggles">
+              <label class="toggle-chip"><input type="checkbox" id="chkLinear" checked /><span class="swatch sw-cyan"></span> Đường Tuyến tính (y=ax+b)</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkChannel" checked /><span class="swatch sw-cyan-dash"></span> Kênh ±1σ</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkSR" checked /><span class="swatch sw-sr"></span> Hỗ trợ / Kháng cự (S/R)</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkSignals" checked /><span class="swatch sw-signals"></span> Điểm Mua Q1 / Bán Q3 Khoa học</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkZones" checked /><span class="swatch sw-zone"></span> Vùng Q1, Dải hẹp Q2, Vùng Q3</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkQuartiles" checked /><span class="swatch sw-amber"></span> Đường Q1, Q2 (Trung vị), Q3</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkMean" checked /><span class="swatch sw-teal"></span> Đường Trung bình (x̄)</label>
+              <label class="toggle-chip"><input type="checkbox" id="chkAllTfs" /><span class="swatch sw-purple"></span> So sánh 5 mốc (1W/1M/3M/6M/1Y)</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="mainChartCanvas"></canvas>
+          <div id="chartTooltip" class="chart-tooltip hidden"></div>
+        </div>
+
+        <!-- QUARTILE ZONE BAR SUMMARY -->
+        <div id="zoneSummaryBar" class="zone-summary-bar"></div>
+      </section>
+
+      <!-- AUTO SUPPORT & RESISTANCE DETECTION PANEL -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h3>Nhận Diện Tự Động Vùng Hỗ Trợ (S1–S3) &amp; Kháng Cự (R1–R3)</h3>
+          <span id="srSummaryBadge" class="badge-pill">Pivot S/R</span>
+        </div>
+        <div id="srCardsGrid" class="sr-summary-grid"></div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Vùng</th>
+                <th>Loại</th>
+                <th>Mức giá trung tâm</th>
+                <th>Biên độ vùng</th>
+                <th>Cách giá hiện tại</th>
+                <th>Số lần chạm</th>
+                <th>Kiểm định gần nhất</th>
+                <th>Độ mạnh</th>
+              </tr>
+            </thead>
+            <tbody id="srTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SCIENTIFIC BUY(Q1) / SELL(Q3) & 6 QUANT METHODS RESEARCH PANEL -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h3>Hệ Thống Xác Định Điểm Mua (Q1) &amp; Điểm Bán (Q3) Khoa Học (Hội Tụ Đa Nhân Tố)</h3>
+            <p class="chart-subtitle">Chỉ kích hoạt khi hội tụ ≥ 60/100 điểm từ: Phân vị Q1/Q3 • Z-Score Hồi quy • RSI • Vi cấu trúc CLV/VPA • Xác suất Bayes • ATR/Kelly</p>
+          </div>
+          <span id="tradeStanceBadge" class="badge-pill">Đang phân tích...</span>
+        </div>
+
+        <!-- SCIENTIFIC TRADE PLAN BAR -->
+        <div id="tradePlanGrid" class="trade-plan-grid"></div>
+
+        <!-- 6 SCIENTIFIC & PROBABILISTIC METHODS -->
+        <h4 class="sub-heading">6 Phương Pháp Thống Kê, Khoa Học &amp; Xác Suất Áp Dụng Trực Tiếp Trên Mã Đang Chọn</h4>
+        <div id="methodsResearchGrid" class="methods-grid"></div>
+
+        <!-- SIGNAL AUDIT TABLE -->
+        <h4 class="sub-heading">Nhật Ký Các Điểm Mua tại Q1 &amp; Điểm Bán tại Q3 Đã Xác Thực (Kèm Kiểm Chứng Thực Nghiệm +3 / +5 Phiên)</h4>
+        <div class="table-scroll max-h-320">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tín hiệu</th>
+                <th>Thời gian (x)</th>
+                <th>Giá</th>
+                <th>Điểm hội tụ</th>
+                <th>Z-Score (ŷ)</th>
+                <th>RSI</th>
+                <th>CLV / VPA</th>
+                <th>Kiểm chứng +3 / +5 phiên</th>
+                <th>Căn cứ khoa học chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="signalsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN ANALYTICS: LINEAR EQUATION + GROUPED QUARTILES -->
+      <section class="analytics-grid">
+        <!-- LEFT: LINEAR REGRESSION PROOF & MULTI-TIMEFRAME TABLE -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>1. Chi Tiết Phương Trình Đường Thẳng Tuyến Tính (OLS)</h3>
+            <span id="regR2Badge" class="badge-pill">R² = --</span>
+          </div>
+
+          <div class="equation-hero-box">
+            <div class="eq-label">Phương trình hồi quy tuyến tính (<span id="eqTfName">1 Tháng</span>):</div>
+            <div id="eqHeroFormula" class="eq-formula mono">ŷ = a·x + b</div>
+            <div id="eqMeaning" class="eq-meaning">Biến x là thứ tự mốc thời gian (0 → n-1), biến y là giá cổ phiếu (nghìn VNĐ).</div>
+          </div>
+
+          <div class="math-steps-box" id="regressionSteps"></div>
+
+          <h4 class="sub-heading">So Sánh Phương Trình Tuyến Tính Theo 5 Mốc Thời Gian (1W • 1M • 3M • 6M • 1Y)</h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Mốc</th>
+                  <th>Số phiên (n)</th>
+                  <th>Phương trình (ŷ = ax + b)</th>
+                  <th>Hệ số góc a</th>
+                  <th>R²</th>
+                  <th>Xu hướng</th>
+                  <th>Dự báo phiên kế</th>
+                </tr>
+              </thead>
+              <tbody id="multiTfBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RIGHT: GROUPED DATA QUARTILES (Q1, Q2, Q3, MEAN, MEDIAN) + HISTOGRAM -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <h3>2. Mẫu Số Liệu Ghép Nhóm: Khoảng Q1, Q2, Q3, Trung Vị &amp; Trung Bình</h3>
+            <span id="iqrBadge" class="badge-pill">IQR = --</span>
+          </div>
+
+          <div class="grouped-cards-row" id="quartileIntervalCards"></div>
+
+          <div class="histogram-box">
+            <div class="hist-title">Biểu đồ Tần số Ghép nhóm &amp; Vị trí Q1, Q2 (Trung vị), Q3, Trung bình (x̄)</div>
+            <canvas id="histogramCanvas"></canvas>
+          </div>
+
+          <h4 class="sub-heading">Bảng Tần Số &amp; Tần Số Tích Lũy Mẫu Số Liệu Ghép Nhóm</h4>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nhóm</th>
+                  <th>Khoảng giá [uⱼ; uⱼ₊₁)</th>
+                  <th>Đại diện cⱼ</th>
+                  <th>Tần số nⱼ</th>
+                  <th>Tần suất fⱼ</th>
+                  <th>Tích lũy cfⱼ</th>
+                  <th>Chứa phân vị</th>
+                </tr>
+              </thead>
+              <tbody id="groupedTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="math-steps-box" id="groupedFormulaSteps"></div>
+        </div>
+      </section>
+
+      <!-- LIVE API PROOF, ORDERBOOK & OBSERVATIONS TABLE -->
+      <section class="panel-card proof-section">
+        <div class="panel-header">
+          <h3>3. Minh Chứng Dữ Liệu Thực &amp; Kiểm Chứng API Thời Gian Thực</h3>
+          <div class="proof-actions">
+            <button id="btnExportCsv" class="btn btn-secondary">⬇ Tải CSV (x, y, ŷ)</button>
+            <button id="btnToggleRawJson" class="btn btn-secondary">{ } Xem JSON API gốc</button>
+          </div>
+        </div>
+
+        <div class="proof-grid">
+          <div class="proof-card">
+            <h4>Nguồn API Chính &amp; Đối Chiếu Chéo</h4>
+            <div id="apiProofDetails" class="proof-list"></div>
+          </div>
+
+          <div class="proof-card">
+            <h4>Sổ Lệnh Thực Tế 3 Bước Giá (SSI Live Orderbook)</h4>
+            <div id="orderbookBox" class="orderbook-grid"></div>
+          </div>
+        </div>
+
+        <pre id="rawJsonPre" class="raw-json hidden"></pre>
+
+        <h4 class="sub-heading">Bảng Dữ Liệu Thực Biến (x, y) &amp; Giá Trị Đường Tuyến Tính (ŷ = ax + b)</h4>
+        <div class="table-scroll max-h-320">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Biến x</th>
+                <th>Thời gian (t)</th>
+                <th>Mở (O)</th>
+                <th>Cao (H)</th>
+                <th>Thấp (L)</th>
+                <th>Đóng/Khớp (C)</th>
+                <th>Biến giá y</th>
+                <th>Tuyến tính ŷ</th>
+                <th>Độ lệch (y - ŷ)</th>
+                <th>Khối lượng</th>
+              </tr>
+            </thead>
+            <tbody id="observationsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="errorToast" class="error-toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
