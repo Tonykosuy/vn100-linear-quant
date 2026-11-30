@@ -1,0 +1,89 @@
+name: VN100 End-of-Day P&L & Full Scan (15:10 VN Mon-Fri)
+
+on:
+  schedule:
+    - cron: '10 8 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run without sending email'
+        required: false
+        type: boolean
+        default: false
+      force:
+        description: 'Bypass daily dedup cooldown'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vn100-eod-report
+  cancel-in-progress: true
+
+jobs:
+  eod-report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install lightweight math dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore SHA-256 dedup cache
+        uses: actions/cache@v4
+        with:
+          path: data/cloud_dedup_state.json
+          key: vn100-dedup-${{ github.run_id }}
+          restore-keys: |
+            vn100-dedup-
+
+      - name: Run VN100 EOD Portfolio P&L & Full 100-Stock Buy-Zone Report
+        env:
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TARGET_EMAIL: ${{ secrets.TARGET_EMAIL }}
+          PORTFOLIO_JSON: ${{ secrets.PORTFOLIO_JSON }}
+          GSHEETS_PORTFOLIO_URL: ${{ secrets.GSHEETS_PORTFOLIO_URL }}
+          GSHEETS_TOKEN: ${{ secrets.GSHEETS_TOKEN }}
+          GSHEETS_WEBHOOK_URL: ${{ secrets.GSHEETS_WEBHOOK_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          GENERIC_WEBHOOK_URL: ${{ secrets.GENERIC_WEBHOOK_URL }}
+        run: |
+          ARGS="--mode eod"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          else
+            ARGS="$ARGS --send"
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python cloud_runner.py $ARGS
+
+      - name: Publish strictly public VN100 snapshot to market-data branch
+        if: success()
+        run: |
+          if [ -f data/vn100_public_snapshot.json ]; then
+            cp data/vn100_public_snapshot.json /tmp/vn100_public_snapshot.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --orphan market-data-tmp
+            git rm -rf . >/dev/null 2>&1 || true
+            cp /tmp/vn100_public_snapshot.json vn100_public_snapshot.json
+            git add vn100_public_snapshot.json
+            git commit -m "chore: update public VN100 snapshot (eod)"
+            git push -f origin market-data-tmp:market-data
+          fi

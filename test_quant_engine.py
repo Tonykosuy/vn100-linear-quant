@@ -49,7 +49,7 @@ class TestVN100QuantEngine(unittest.TestCase):
         self.assertAlmostEqual(grp["iqr"], grp["q3"] - grp["q1"], places=4)
 
     def test_04_live_stock_analysis_all_timeframes(self):
-        for tf in ("1W", "1M", "3M", "6M", "1Y"):
+        for tf in ("1W", "2W", "1M", "3M", "6M", "1Y"):
             res = quant_engine.analyze_stock("FPT", timeframe=tf, num_groups=5)
             self.assertEqual(res["symbol"], "FPT")
             self.assertEqual(res["timeframe"], tf)
@@ -74,7 +74,9 @@ class TestVN100QuantEngine(unittest.TestCase):
             span = max(0.05, grp["y_max"] - grp["y_min"])
             self.assertLessEqual(q2_hi - q2_lo, span * 0.05 + 1e-4)
 
-            self.assertEqual(set(res["multi_timeframe"].keys()), {"1W", "1M", "3M", "6M", "1Y"})
+            self.assertEqual(set(res["multi_timeframe"].keys()), {"1W", "2W", "1M", "3M", "6M", "1Y"})
+            self.assertIn("quant_models", res)
+            self.assertEqual(set(res["quant_models"]["multi_horizon_forecasts"]), {"1W", "2W", "1M"})
             sr = res["support_resistance"]
             self.assertGreaterEqual(len(sr["supports"]), 1)
             self.assertGreaterEqual(len(sr["resistances"]), 1)

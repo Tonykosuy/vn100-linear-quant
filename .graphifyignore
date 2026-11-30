@@ -1,0 +1,7 @@
+data/
+backtest_results/
+__pycache__/
+.git/
+*.pdf
+*.png
+*.jpg

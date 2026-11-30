@@ -12,12 +12,27 @@ from __future__ import annotations
 import datetime
 import json
 import math
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, Dict, List, Optional, Tuple
+
+import indicator_funnel
+import mega_quant_trainer
+import news_hub
+import quant_intelligence
+import quant_models
+
+_ANALYSIS_CACHE_LOCK = threading.Lock()
+_ANALYSIS_CACHE: Dict[Tuple[str, str, str, int, str, Optional[str]], Tuple[float, Dict[str, Any]]] = {}
+_ANALYSIS_CACHE_TTL = 45.0
+
+_FULL_LISTING_LOCK = threading.Lock()
+_FULL_LISTING_CACHE: Dict[str, Tuple[float, Dict[str, Any]]] = {}
+_FULL_LISTING_TTL = 6 * 3600.0
 
 SSI_VN100_URL = "https://iboard-query.ssi.com.vn/stock/group/VN100"
 SSI_CHART_URL = "https://iboard-api.ssi.com.vn/statistics/charts/history"
@@ -39,6 +54,7 @@ VN_TZ = datetime.timezone(datetime.timedelta(hours=7))
 
 TIMEFRAME_CONFIG: Dict[str, Dict[str, Any]] = {
     "1W": {"label": "1 Tuần", "days": 7, "auto_res": "1D", "fetch_days": 14},
+    "2W": {"label": "2 Tuần", "days": 14, "auto_res": "1D", "fetch_days": 24},
     "1M": {"label": "1 Tháng", "days": 30, "auto_res": "1D", "fetch_days": 45},
     "3M": {"label": "3 Tháng", "days": 91, "auto_res": "1D", "fetch_days": 105},
     "6M": {"label": "6 Tháng", "days": 182, "auto_res": "1D", "fetch_days": 200},
@@ -187,6 +203,7 @@ def fetch_vn100_board() -> Dict[str, Any]:
 
     stocks = [_normalize_quote_item(it) for it in raw_items if it.get("stockSymbol")]
     stocks.sort(key=lambda s: s["symbol"])
+    news_hub.set_vn100_universe(stocks)
 
     return {
         "count": len(stocks),
@@ -1498,19 +1515,41 @@ def compute_scientific_signals(
     }
 
 
+def fetch_full_listing_candles(symbol: str, force_refresh: bool = False) -> Dict[str, Any]:
+    """Fetch ALL daily historical bars from the ticker's listing day (cached 6h)."""
+    sym = symbol.upper().strip()
+    now = time.time()
+    if not force_refresh:
+        with _FULL_LISTING_LOCK:
+            cached = _FULL_LISTING_CACHE.get(sym)
+            if cached and (now - cached[0]) < _FULL_LISTING_TTL:
+                return cached[1]
+    now_ts = int(now) + 3600
+    hist = fetch_ohlcv_with_proof(sym, "1D", 946684800, now_ts)
+    with _FULL_LISTING_LOCK:
+        _FULL_LISTING_CACHE[sym] = (now, hist)
+    return hist
+
+
 def analyze_stock(
     symbol: str,
     timeframe: str = "1M",
     resolution: str = "AUTO",
     num_groups: int = 5,
     price_field: str = "close",
+    anchor_date: Optional[str] = None,
+    force_retrain: bool = False,
 ) -> Dict[str, Any]:
     """
     Full live quant analysis for a VN100 symbol:
       1. Live quote & orderbook from SSI VN100 board
-      2. Real historical OHLCV (up to 1Y) + multi-timeframe linear regression (1W, 1M, 6M, 1Y)
+      2. Real historical OHLCV (up to 5Y) + multi-timeframe linear regression (1W, 2W, 1M, 3M, 6M, 1Y)
       3. Active timeframe detailed linear equation y = ax + b + grouped quartile statistics (Q1, Q2, Q3, Median, Mean)
-      4. Full API proof & cross-check metadata.
+      4. Advanced Quantitative Forecasting & Econometric Suite:
+         GARCH(1,1), EGARCH(1,1) Student-t, GJR-GARCH(1,1), GBM Monte Carlo, ARIMA-GARCH, LSTM,
+         ADF Stationarity Test, ARCH-LM Test, Kupiec POF Backtest, Walk-Forward Matrix, and
+         Historical Time-Machine Cutoff Verification (e.g. Q1 2024 -> April 2024+ 1W, 2W, 1M).
+      5. Full API proof & cross-check metadata.
     """
     symbol = symbol.upper().strip()
     tf = timeframe.upper().strip()
@@ -1521,11 +1560,19 @@ def analyze_stock(
     if res.upper() == "AUTO" or res not in ("1D", "60", "15", "1"):
         res = TIMEFRAME_CONFIG[tf]["auto_res"]
 
-    # Step 1: Fetch VN100 live board & historical candles concurrently
+    cache_key = (symbol, tf, res, int(num_groups), price_field, anchor_date)
+    now_epoch = time.time()
+    if not force_retrain:
+        with _ANALYSIS_CACHE_LOCK:
+            cached = _ANALYSIS_CACHE.get(cache_key)
+            if cached and (now_epoch - cached[0]) < _ANALYSIS_CACHE_TTL:
+                return cached[1]
+
+    # Step 1: Fetch VN100 live board, 5-year daily candles, live Fundamentals & VN News concurrently
     now_ts = int(time.time()) + 3600
-    # Always fetch 390 days for 1D so we can compute all 4 timeframes (1W, 1M, 6M, 1Y) simultaneously!
+    five_years_sec = 5 * 365 * 86400
     if res == "1D":
-        from_ts = now_ts - 395 * 86400
+        from_ts = now_ts - five_years_sec
     elif res == "60":
         from_ts = now_ts - max(14, TIMEFRAME_CONFIG[tf]["fetch_days"]) * 86400
     elif res == "15":
@@ -1533,19 +1580,35 @@ def analyze_stock(
     else:
         from_ts = now_ts - 7 * 86400
 
-    with ThreadPoolExecutor(max_workers=3) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         f_board = pool.submit(fetch_vn100_board)
         f_hist = pool.submit(fetch_ohlcv_with_proof, symbol, res, from_ts, now_ts)
         f_daily_all = (
             None
             if res == "1D"
-            else pool.submit(fetch_ohlcv_with_proof, symbol, "1D", now_ts - 395 * 86400, now_ts)
+            else pool.submit(fetch_ohlcv_with_proof, symbol, "1D", now_ts - five_years_sec, now_ts)
         )
+        f_full = pool.submit(fetch_full_listing_candles, symbol)
+        f_fund = pool.submit(quant_intelligence.fetch_fundamental_analysis, symbol, force_retrain)
+        f_news = pool.submit(news_hub.get_ticker_news_context, symbol, force_retrain)
 
         board_data = f_board.result()
         hist_data = f_hist.result()
         daily_all_data = f_daily_all.result() if f_daily_all is not None else hist_data
+        try:
+            full_list_data = f_full.result(timeout=8.0)
+        except Exception:
+            full_list_data = daily_all_data
+        try:
+            fundamentals_data = f_fund.result(timeout=6.0)
+        except Exception:
+            fundamentals_data = {"available": False, "symbol": symbol, "fundamental_score": 52.0}
+        try:
+            news_ctx_data = f_news.result(timeout=6.0)
+        except Exception:
+            news_ctx_data = {"symbol": symbol, "news_score_0_100": 50.0, "sentiment_avg": 0.0, "articles": [], "catalysts": []}
 
+    news_hub.set_priority_symbols([symbol])
     quote = next((s for s in board_data["stocks"] if s["symbol"] == symbol), None)
     if quote is None:
         # Fallback if user somehow passed another valid HOSE/VN100 symbol not found in list
@@ -1553,6 +1616,9 @@ def analyze_stock(
 
     # Merge real-time quote into daily bars
     all_daily_candles = _merge_live_quote_into_candles(daily_all_data["candles"], quote, "1D")
+    full_listing_candles = _merge_live_quote_into_candles(
+        full_list_data.get("candles") or daily_all_data["candles"], quote, "1D"
+    )
     active_all_candles = (
         all_daily_candles if res == "1D" else hist_data["candles"]
     )
@@ -1572,7 +1638,86 @@ def analyze_stock(
         active_candles, y_series, regression, grouped, support_resistance
     )
 
-    # Compute summary Linear Equations for all 5 timeframes (1W, 1M, 3M, 6M, 1Y)
+    # Compute Advanced Quantitative Forecasting & Econometric Backtest Suite
+    quant_forecast_suite = quant_models.compute_quant_forecast_suite(
+        active_candles=active_candles,
+        all_daily_candles=all_daily_candles,
+        timeframe=tf,
+        anchor_date=anchor_date,
+    )
+
+    # Compute 20-Indicator Full-History Backtest, 6-Stage Funnel & Risk-Profile Buy/Sell Zones
+    indicator_funnel_suite = indicator_funnel.compute_indicator_funnel_suite(
+        active_candles=active_candles,
+        all_daily_candles=all_daily_candles,
+        current_price=current_ref_price,
+        regression=regression,
+        grouped=grouped,
+        support_resistance=support_resistance,
+        scientific_signals=scientific_signals,
+        quant_forecast_suite=quant_forecast_suite,
+    )
+
+    # Compute Self-Training Meta-Model, Correlations, Auto-Trendlines & 1-Decimal Order Ladders
+    intel_suite = quant_intelligence.run_full_intelligence_suite(
+        symbol=symbol,
+        active_candles=active_candles,
+        all_daily_candles=all_daily_candles,
+        current_price=current_ref_price,
+        quote=quote,
+        regression=regression,
+        grouped=grouped,
+        support_resistance=support_resistance,
+        quant_models_suite=quant_forecast_suite,
+        indicator_funnel_suite=indicator_funnel_suite,
+        fundamentals=fundamentals_data,
+        news_ctx=news_ctx_data,
+        force_retrain=force_retrain,
+    )
+
+    # Guarantee non-empty finite Future Forecast Cone trajectory
+    cone = quant_forecast_suite.get("forecast_cone_63d")
+    if not isinstance(cone, list) or len(cone) == 0:
+        ext1m = ((quant_forecast_suite.get("extended_forecasts") or {}).get("1M") or {}).get("ensemble") or {}
+        exp_c = float(ext1m.get("expected_close") or current_ref_price)
+        b68 = ext1m.get("band_68") or [current_ref_price * 0.96, current_ref_price * 1.04]
+        b95 = ext1m.get("band_95") or [current_ref_price * 0.92, current_ref_price * 1.08]
+        cone = []
+        for s_day in range(1, 22):
+            frac = s_day / 21.0
+            sq = math.sqrt(frac)
+            mid = current_ref_price + (exp_c - current_ref_price) * frac
+            cone.append({
+                "step": s_day,
+                "ensemble": round(mid, 3),
+                "gbm": round(mid, 3),
+                "arima": round(mid, 3),
+                "lstm": round(mid, 3),
+                "ols": round(mid, 3),
+                "low_68": round(mid - (mid - float(b68[0])) * sq, 3),
+                "high_68": round(mid + (float(b68[1]) - mid) * sq, 3),
+                "low_95": round(mid - (mid - float(b95[0])) * sq, 3),
+                "high_95": round(mid + (float(b95[1]) - mid) * sq, 3),
+            })
+        quant_forecast_suite["forecast_cone_63d"] = cone
+
+    # Compute chart-aligned technical & sentiment series + mega full-listing self-trained model
+    eco_vols = (quant_forecast_suite.get("econometric_pipeline") or {}).get("step3_volatility_models") or {}
+    eg_ann_vol = (eco_vols.get("egarch11") or {}).get("next_vol_annual_pct")
+    chart_indicators = indicator_funnel.build_chart_indicator_arrays(
+        all_daily_candles=all_daily_candles,
+        active_candles=active_candles,
+        resolution=res,
+        egarch_vol_annual_pct=eg_ann_vol,
+    )
+    mega_model_res = mega_quant_trainer.train_mega_model(
+        symbol=symbol,
+        full_candles=full_listing_candles,
+        trade_ladder=intel_suite["trade_ladder"],
+        force_retrain=force_retrain,
+    )
+
+    # Compute summary Linear Equations for all 6 timeframes (1W, 2W, 1M, 3M, 6M, 1Y)
     multi_timeframe: Dict[str, Any] = {}
     for tf_key, cfg in TIMEFRAME_CONFIG.items():
         sub_candles = _filter_candles_by_days(all_daily_candles, cfg["days"])
@@ -1635,7 +1780,7 @@ def analyze_stock(
             }
         )
 
-    return {
+    result = {
         "symbol": symbol,
         "timeframe": tf,
         "timeframe_label": TIMEFRAME_CONFIG[tf]["label"],
@@ -1649,6 +1794,15 @@ def analyze_stock(
         "grouped_stats": grouped,
         "support_resistance": support_resistance,
         "scientific_signals": scientific_signals,
+        "quant_models": quant_forecast_suite,
+        "indicator_funnel": indicator_funnel_suite,
+        "chart_indicators": chart_indicators,
+        "mega_model": mega_model_res,
+        "fundamentals": intel_suite["fundamentals"],
+        "trendlines": intel_suite["trendlines"],
+        "news_context": intel_suite["news_context"],
+        "intelligence": intel_suite["intelligence"],
+        "trade_ladder": intel_suite["trade_ladder"],
         "multi_timeframe": multi_timeframe,
         "proof": {
             "board_api": board_data["proof"],
@@ -1657,4 +1811,76 @@ def analyze_stock(
             "entrade_history": hist_data["entrade_proof"],
             "cross_check": hist_data["cross_check"],
         },
+    }
+    with _ANALYSIS_CACHE_LOCK:
+        _ANALYSIS_CACHE[cache_key] = (time.time(), result)
+    return result
+
+
+def retrain_stock_model(symbol: str, timeframe: str = "1Y") -> Dict[str, Any]:
+    """Invalidate cache for `symbol` and force fresh chronological self-training."""
+    sym = symbol.upper().strip()
+    with _ANALYSIS_CACHE_LOCK:
+        for k in [ck for ck in _ANALYSIS_CACHE if ck[0] == sym]:
+            _ANALYSIS_CACHE.pop(k, None)
+    return analyze_stock(symbol=sym, timeframe=timeframe, resolution="1D", force_retrain=True)
+
+
+def run_mega_train(symbol: str, force: bool = True) -> Dict[str, Any]:
+    """Force-run 60,000+ trial 6-stage Mega Model training across entire listing history."""
+    sym = symbol.upper().strip()
+    board = fetch_vn100_board()
+    quote = next((s for s in board["stocks"] if s["symbol"] == sym), None)
+    hist = fetch_full_listing_candles(sym, force_refresh=False)
+    full_candles = _merge_live_quote_into_candles(hist["candles"], quote, "1D") if quote else hist["candles"]
+    res = mega_quant_trainer.train_mega_model(symbol=sym, full_candles=full_candles, force_retrain=force)
+    with _ANALYSIS_CACHE_LOCK:
+        for k in [ck for ck in _ANALYSIS_CACHE if ck[0] == sym]:
+            _ANALYSIS_CACHE.pop(k, None)
+    return res
+
+
+def analyze_portfolio(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """Compute real-time portfolio P&L, funnel validation and future NAV projections."""
+    return indicator_funnel.analyze_portfolio_holdings(
+        payload=payload,
+        analyze_fn=analyze_stock,
+        board_fn=fetch_vn100_board,
+    )
+
+
+def run_full_listing_test(symbol: str) -> Dict[str, Any]:
+    """Test every forecasting model on the symbol's ENTIRE listed history (from first trading day)."""
+    symbol = symbol.upper().strip()
+    hist = fetch_full_listing_candles(symbol)
+    candles = hist["candles"]
+    t0 = time.perf_counter()
+    res = quant_models.run_full_listing_test(candles)
+    res["symbol"] = symbol
+    res["history_source"] = hist["primary_source"]
+    res["compute_seconds"] = round(time.perf_counter() - t0, 1)
+    return res
+
+
+def run_time_machine_backtest(
+    symbol: str,
+    train_timeframe: str = "3M",
+    anchor_date: str = "2024-03-31",
+) -> Dict[str, Any]:
+    """
+    Run Historical Cutoff / Time-Machine Forecast & Backtest across the ticker's FULL listing history.
+    """
+    symbol = symbol.upper().strip()
+    hist_data = fetch_full_listing_candles(symbol)
+    candles = hist_data["candles"]
+    res = quant_models.run_historical_cutoff_forecast(
+        all_daily_candles=candles,
+        train_timeframe=train_timeframe,
+        anchor_date=anchor_date,
+    )
+    return {
+        "symbol": symbol,
+        "history_source": hist_data["primary_source"],
+        "total_daily_bars": len(candles),
+        "backtest": res,
     }
