@@ -1,0 +1,2751 @@
+{
+  "version": 1,
+  "scanned_at": "2026-12-26 13:14:59",
+  "elapsed_sec": 7.9,
+  "near_buy_pct": 5.0,
+  "total_scanned": 100,
+  "market_regime": {
+    "crash_risk_score": 65.4,
+    "regime_code": "HIGH_RISK",
+    "regime_label_vi": "RỦI RO CAO — ƯU TIÊN PHÒNG THỦ",
+    "equity_guidance_vi": "Hạ tỷ trọng cổ phiếu về 30–50%, siết chặt Stop-Loss, tránh mua đuổi.",
+    "rally_opportunity_score": 35.6,
+    "rally_label_vi": "CHƯA CÓ XUNG LỰC TĂNG ĐỘT BIẾN TOÀN THỊ TRƯỜNG",
+    "rally_active_triggers": [],
+    "vni_close": 1573.14,
+    "vni_change_1d_pct": 0.13,
+    "pct_vn100_above_ma50": 10.0,
+    "foreign_net_bil": -510.4,
+    "floor_hits": 1
+  },
+  "near_buy_top": [
+    {
+      "symbol": "EVF",
+      "price": 10.5,
+      "core_buy": 10.8,
+      "dist_buy_pct": -2.78,
+      "status": "IN_BUY_ZONE",
+      "score": 63.1,
+      "rr": 1.58,
+      "thesis": "Giá 10.5K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 10.8K, lệch -2.8%), với hỗ trợ phân vị Q1=10.8K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.58. Cơ bản: P/E=8.0x, P/B=0.75x, ROE=9.7%, Định giá hợp lý ~13.4K (MOS +27.6%). Kỹ thuật & Dòng tiền: RSI14=45.0 • CMF=+0.15 • Khối ngoại +1.8 tỷ • TTM Squeeze Bật Sóng (BB lồng trong KC). Quản trị rủi ro: chia 4 lệnh Mua 10.8K → 9.8K, cắt lỗ dứt khoát nếu thủng 9.0K."
+    },
+    {
+      "symbol": "HAG",
+      "price": 13.7,
+      "core_buy": 13.9,
+      "dist_buy_pct": -1.8,
+      "status": "IN_BUY_ZONE",
+      "score": 61.2,
+      "rr": 1.62,
+      "thesis": "Giá 13.7K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 13.9K, lệch -1.8%), với hỗ trợ phân vị Q1=13.7K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.62. Cơ bản: P/E=5.2x, P/B=1.09x, ROE=23.3%, Định giá hợp lý ~35.5K (MOS +160.1%). Kỹ thuật & Dòng tiền: RSI14=41.0 • CMF=+0.64 • Khối ngoại -3.7 tỷ • TTM Squeeze Bật Sóng (BB lồng trong KC). Quản trị rủi ro: chia 4 lệnh Mua 13.9K → 13.0K, cắt lỗ dứt khoát nếu thủng 12.0K."
+    },
+    {
+      "symbol": "CTG",
+      "price": 28.4,
+      "core_buy": 29.6,
+      "dist_buy_pct": -4.05,
+      "status": "IN_BUY_ZONE",
+      "score": 60.5,
+      "rr": 1.24,
+      "thesis": "Giá 28.4K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 29.6K, lệch -4.0%), với hỗ trợ phân vị Q1=29.6K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.24. Cơ bản: P/E=5.2x, P/B=1.07x, ROE=22.6%, Định giá hợp lý ~62.9K (MOS +121.5%). Kỹ thuật & Dòng tiền: RSI14=34.5 • CMF=+0.18 • Khối ngoại +69.4 tỷ • Pocket Pivot (Dòng tiền lớn gom sớm trong nền). Quản trị rủi ro: chia 4 lệnh Mua 29.6K → 26.9K, cắt lỗ dứt khoát nếu thủng 25.0K."
+    },
+    {
+      "symbol": "SHB",
+      "price": 10.2,
+      "core_buy": 10.3,
+      "dist_buy_pct": -0.97,
+      "status": "IN_BUY_ZONE",
+      "score": 59.8,
+      "rr": 1.5,
+      "thesis": "Giá 10.2K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 10.3K, lệch -1.0%), với hỗ trợ phân vị Q1=10.3K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.50. Cơ bản: P/E=4.0x, P/B=0.69x, ROE=18.9%, Định giá hợp lý ~26.8K (MOS +162.7%). Kỹ thuật & Dòng tiền: RSI14=41.2 • CMF=+0.27 • Khối ngoại -55.2 tỷ. Quản trị rủi ro: chia 4 lệnh Mua 10.3K → 9.4K, cắt lỗ dứt khoát nếu thủng 8.6K."
+    },
+    {
+      "symbol": "BWE",
+      "price": 41.0,
+      "core_buy": 42.0,
+      "dist_buy_pct": -2.38,
+      "status": "IN_BUY_ZONE",
+      "score": 58.0,
+      "rr": 1.41,
+      "thesis": "Giá 41.0K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 42.0K, lệch -2.4%), với hỗ trợ phân vị Q1=41.0K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.41. Cơ bản: P/E=8.4x, P/B=1.35x, ROE=17.6%, Định giá hợp lý ~61.1K (MOS +49.0%). Kỹ thuật & Dòng tiền: RSI14=44.4 • CMF=+0.60. Quản trị rủi ro: chia 4 lệnh Mua 42.0K → 39.3K, cắt lỗ dứt khoát nếu thủng 36.5K."
+    },
+    {
+      "symbol": "VIC",
+      "price": 236.8,
+      "core_buy": 240.7,
+      "dist_buy_pct": -1.62,
+      "status": "IN_BUY_ZONE",
+      "score": 57.5,
+      "rr": 1.43,
+      "thesis": ""
+    },
+    {
+      "symbol": "VRE",
+      "price": 22.2,
+      "core_buy": 23.0,
+      "dist_buy_pct": -3.26,
+      "status": "IN_BUY_ZONE",
+      "score": 57.1,
+      "rr": 1.71,
+      "thesis": ""
+    },
+    {
+      "symbol": "HCM",
+      "price": 21.9,
+      "core_buy": 22.1,
+      "dist_buy_pct": -0.68,
+      "status": "IN_BUY_ZONE",
+      "score": 56.5,
+      "rr": 1.4,
+      "thesis": "Giá 21.9K đã lùi sâu vào Vùng Mua chuẩn (dưới Mua 1 22.1K, lệch -0.7%), với hỗ trợ phân vị Q1=22.1K và tỷ lệ Lợi nhuận/Rủi ro R:R = 1:1.40. Cơ bản: P/E=25.5x, P/B=2.08x, ROE=9.4%, Định giá hợp lý ~9.3K (MOS -57.6%). Kỹ thuật & Dòng tiền: RSI14=51.7 • CMF=+0.22 • TTM Squeeze Bật Sóng (BB lồng trong KC). Quản trị rủi ro: chia 4 lệnh Mua 22.1K → 20.7K, cắt lỗ dứt khoát nếu thủng 19.3K."
+    },
+    {
+      "symbol": "SIP",
+      "price": 42.0,
+      "core_buy": 42.5,
+      "dist_buy_pct": -1.29,
+      "status": "IN_BUY_ZONE",
+      "score": 56.1,
+      "rr": 1.34,
+      "thesis": ""
+    },
+    {
+      "symbol": "FRT",
+      "price": 144.0,
+      "core_buy": 148.3,
+      "dist_buy_pct": -2.9,
+      "status": "IN_BUY_ZONE",
+      "score": 55.9,
+      "rr": 1.68,
+      "thesis": ""
+    },
+    {
+      "symbol": "HT1",
+      "price": 12.1,
+      "core_buy": 12.3,
+      "dist_buy_pct": -2.03,
+      "status": "IN_BUY_ZONE",
+      "score": 55.2,
+      "rr": 1.57,
+      "thesis": ""
+    },
+    {
+      "symbol": "VIB",
+      "price": 12.9,
+      "core_buy": 13.1,
+      "dist_buy_pct": -1.15,
+      "status": "IN_BUY_ZONE",
+      "score": 55.1,
+      "rr": 1.62,
+      "thesis": ""
+    },
+    {
+      "symbol": "HDG",
+      "price": 14.9,
+      "core_buy": 15.6,
+      "dist_buy_pct": -4.49,
+      "status": "IN_BUY_ZONE",
+      "score": 54.7,
+      "rr": 1.63,
+      "thesis": ""
+    },
+    {
+      "symbol": "PAN",
+      "price": 16.4,
+      "core_buy": 16.4,
+      "dist_buy_pct": 0.0,
+      "status": "IN_BUY_ZONE",
+      "score": 54.4,
+      "rr": 1.76,
+      "thesis": ""
+    },
+    {
+      "symbol": "POW",
+      "price": 12.4,
+      "core_buy": 12.7,
+      "dist_buy_pct": -2.36,
+      "status": "IN_BUY_ZONE",
+      "score": 54.2,
+      "rr": 1.62,
+      "thesis": ""
+    }
+  ],
+  "breakout_top": [
+    {
+      "symbol": "TAL",
+      "price": 24.1,
+      "breakout_score": 100.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "RS_NEW_HIGH",
+        "FOREIGN_ACCUM"
+      ],
+      "pivot_price": 24.1
+    },
+    {
+      "symbol": "EVF",
+      "price": 10.5,
+      "breakout_score": 82.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "FOREIGN_ACCUM"
+      ],
+      "pivot_price": 10.9
+    },
+    {
+      "symbol": "CTG",
+      "price": 28.4,
+      "breakout_score": 60.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "FOREIGN_ACCUM"
+      ],
+      "pivot_price": 30.4
+    },
+    {
+      "symbol": "MSB",
+      "price": 15.8,
+      "breakout_score": 52.0,
+      "patterns": [
+        "VCP",
+        "RS_NEW_HIGH"
+      ],
+      "pivot_price": 16.1
+    },
+    {
+      "symbol": "SAB",
+      "price": 43.9,
+      "breakout_score": 50.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "RS_NEW_HIGH"
+      ],
+      "pivot_price": 44.5
+    },
+    {
+      "symbol": "VJC",
+      "price": 139.8,
+      "breakout_score": 50.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "RS_NEW_HIGH"
+      ],
+      "pivot_price": 142.0
+    },
+    {
+      "symbol": "CTD",
+      "price": 67.5,
+      "breakout_score": 49.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT"
+      ],
+      "pivot_price": 69.9
+    },
+    {
+      "symbol": "FPT",
+      "price": 47.1,
+      "breakout_score": 44.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT"
+      ],
+      "pivot_price": 49.3
+    },
+    {
+      "symbol": "HDB",
+      "price": 20.2,
+      "breakout_score": 42.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING"
+      ],
+      "pivot_price": 21.6
+    },
+    {
+      "symbol": "NKG",
+      "price": 10.3,
+      "breakout_score": 42.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING"
+      ],
+      "pivot_price": 11.7
+    }
+  ],
+  "ladders_by_symbol": {
+    "ACB": {
+      "symbol": "ACB",
+      "price": 18.6,
+      "core_buy": 20.1,
+      "buy_ladder": [
+        20.1,
+        19.4,
+        18.6,
+        18.2
+      ],
+      "sell_ladder": [
+        21.3,
+        21.8,
+        22.2,
+        22.7
+      ],
+      "hard_sl": 16.9,
+      "dist_buy_pct": -7.71,
+      "status": "IN_BUY_ZONE",
+      "score": 49.9,
+      "rr": 1.55,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "ANV": {
+      "symbol": "ANV",
+      "price": 16.5,
+      "core_buy": 16.8,
+      "buy_ladder": [
+        16.8,
+        16.1,
+        15.5,
+        14.7
+      ],
+      "sell_ladder": [
+        17.9,
+        18.6,
+        19.2,
+        19.9
+      ],
+      "hard_sl": 13.7,
+      "dist_buy_pct": -1.79,
+      "status": "IN_BUY_ZONE",
+      "score": 50.8,
+      "rr": 1.79,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "BAF": {
+      "symbol": "BAF",
+      "price": 30.2,
+      "core_buy": 29.2,
+      "buy_ladder": [
+        29.2,
+        28.8,
+        28.5,
+        28.1
+      ],
+      "sell_ladder": [
+        31.1,
+        31.5,
+        31.9,
+        32.4
+      ],
+      "hard_sl": 26.1,
+      "dist_buy_pct": 3.6,
+      "status": "NEAR_BUY_5PCT",
+      "score": 56.5,
+      "rr": 1.28,
+      "breakout_score": 24.0,
+      "patterns": [
+        "VCP"
+      ]
+    },
+    "BID": {
+      "symbol": "BID",
+      "price": 23.0,
+      "core_buy": 25.2,
+      "buy_ladder": [
+        25.2,
+        24.3,
+        23.5,
+        22.6
+      ],
+      "sell_ladder": [
+        26.7,
+        28.4,
+        29.2,
+        30.5
+      ],
+      "hard_sl": 21.0,
+      "dist_buy_pct": -8.73,
+      "status": "IN_BUY_ZONE",
+      "score": 41.5,
+      "rr": 1.89,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "BMP": {
+      "symbol": "BMP",
+      "price": 122.5,
+      "core_buy": 129.6,
+      "buy_ladder": [
+        129.6,
+        126.4,
+        123.2,
+        120.0
+      ],
+      "sell_ladder": [
+        137.4,
+        139.2,
+        141.0,
+        142.8
+      ],
+      "hard_sl": 111.6,
+      "dist_buy_pct": -5.48,
+      "status": "IN_BUY_ZONE",
+      "score": 46.7,
+      "rr": 1.31,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "BSI": {
+      "symbol": "BSI",
+      "price": 27.2,
+      "core_buy": 26.4,
+      "buy_ladder": [
+        26.4,
+        25.3,
+        23.9,
+        22.8
+      ],
+      "sell_ladder": [
+        28.0,
+        29.2,
+        30.3,
+        31.5
+      ],
+      "hard_sl": 21.2,
+      "dist_buy_pct": 3.03,
+      "status": "NEAR_BUY_5PCT",
+      "score": 55.7,
+      "rr": 1.81,
+      "breakout_score": 5.0,
+      "patterns": []
+    },
+    "BSR": {
+      "symbol": "BSR",
+      "price": 18.9,
+      "core_buy": 22.5,
+      "buy_ladder": [
+        22.5,
+        21.0,
+        19.6,
+        18.1
+      ],
+      "sell_ladder": [
+        25.4,
+        27.6,
+        29.1,
+        32.5
+      ],
+      "hard_sl": 16.8,
+      "dist_buy_pct": -16.0,
+      "status": "IN_BUY_ZONE",
+      "score": 42.7,
+      "rr": 2.87,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "BVH": {
+      "symbol": "BVH",
+      "price": 49.5,
+      "core_buy": 56.2,
+      "buy_ladder": [
+        56.2,
+        53.2,
+        50.3,
+        47.3
+      ],
+      "sell_ladder": [
+        62.2,
+        67.1,
+        71.9,
+        76.8
+      ],
+      "hard_sl": 44.0,
+      "dist_buy_pct": -11.92,
+      "status": "IN_BUY_ZONE",
+      "score": 42.1,
+      "rr": 2.71,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "BWE": {
+      "symbol": "BWE",
+      "price": 41.0,
+      "core_buy": 42.0,
+      "buy_ladder": [
+        42.0,
+        41.0,
+        40.1,
+        39.3
+      ],
+      "sell_ladder": [
+        44.6,
+        45.3,
+        46.2,
+        47.0
+      ],
+      "hard_sl": 36.5,
+      "dist_buy_pct": -2.38,
+      "status": "IN_BUY_ZONE",
+      "score": 58.0,
+      "rr": 1.41,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "CII": {
+      "symbol": "CII",
+      "price": 10.1,
+      "core_buy": 12.0,
+      "buy_ladder": [
+        12.0,
+        11.1,
+        10.5,
+        9.8
+      ],
+      "sell_ladder": [
+        12.8,
+        13.2,
+        13.5,
+        14.2
+      ],
+      "hard_sl": 9.0,
+      "dist_buy_pct": -16.25,
+      "status": "IN_BUY_ZONE",
+      "score": 46.2,
+      "rr": 1.65,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "CMG": {
+      "symbol": "CMG",
+      "price": 19.0,
+      "core_buy": 17.4,
+      "buy_ladder": [
+        17.4,
+        16.3,
+        15.0,
+        13.9
+      ],
+      "sell_ladder": [
+        19.6,
+        20.9,
+        22.0,
+        23.0
+      ],
+      "hard_sl": 12.9,
+      "dist_buy_pct": 9.2,
+      "status": "NEAR_SELL_5PCT",
+      "score": 52.9,
+      "rr": 2.44,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "CTD": {
+      "symbol": "CTD",
+      "price": 67.5,
+      "core_buy": 66.0,
+      "buy_ladder": [
+        66.0,
+        64.3,
+        62.6,
+        60.7
+      ],
+      "sell_ladder": [
+        70.0,
+        72.0,
+        74.0,
+        76.0
+      ],
+      "hard_sl": 56.5,
+      "dist_buy_pct": 2.27,
+      "status": "NEAR_BUY_5PCT",
+      "score": 50.5,
+      "rr": 1.57,
+      "breakout_score": 49.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT"
+      ]
+    },
+    "CTG": {
+      "symbol": "CTG",
+      "price": 28.4,
+      "core_buy": 29.6,
+      "buy_ladder": [
+        29.6,
+        29.3,
+        28.1,
+        26.9
+      ],
+      "sell_ladder": [
+        31.4,
+        32.0,
+        32.6,
+        33.2
+      ],
+      "hard_sl": 25.0,
+      "dist_buy_pct": -4.05,
+      "status": "IN_BUY_ZONE",
+      "score": 60.5,
+      "rr": 1.24,
+      "breakout_score": 60.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "CTR": {
+      "symbol": "CTR",
+      "price": 54.5,
+      "core_buy": 59.0,
+      "buy_ladder": [
+        59.0,
+        56.6,
+        54.5,
+        51.9
+      ],
+      "sell_ladder": [
+        63.4,
+        66.1,
+        68.8,
+        71.6
+      ],
+      "hard_sl": 48.3,
+      "dist_buy_pct": -7.63,
+      "status": "IN_BUY_ZONE",
+      "score": 45.4,
+      "rr": 1.94,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "CTS": {
+      "symbol": "CTS",
+      "price": 21.1,
+      "core_buy": 20.5,
+      "buy_ladder": [
+        20.5,
+        19.8,
+        18.9,
+        18.1
+      ],
+      "sell_ladder": [
+        21.7,
+        22.5,
+        23.3,
+        24.1
+      ],
+      "hard_sl": 16.8,
+      "dist_buy_pct": 2.68,
+      "status": "NEAR_BUY_5PCT",
+      "score": 52.3,
+      "rr": 1.7,
+      "breakout_score": 22.0,
+      "patterns": [
+        "TTM_SQUEEZE"
+      ]
+    },
+    "DBC": {
+      "symbol": "DBC",
+      "price": 13.3,
+      "core_buy": 15.7,
+      "buy_ladder": [
+        15.7,
+        14.7,
+        13.5,
+        12.9
+      ],
+      "sell_ladder": [
+        16.6,
+        17.0,
+        17.5,
+        18.0
+      ],
+      "hard_sl": 11.9,
+      "dist_buy_pct": -15.29,
+      "status": "IN_BUY_ZONE",
+      "score": 48.2,
+      "rr": 1.7,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "DCM": {
+      "symbol": "DCM",
+      "price": 25.9,
+      "core_buy": 29.7,
+      "buy_ladder": [
+        29.7,
+        28.1,
+        26.9,
+        25.0
+      ],
+      "sell_ladder": [
+        31.4,
+        32.8,
+        33.9,
+        35.5
+      ],
+      "hard_sl": 23.2,
+      "dist_buy_pct": -12.96,
+      "status": "IN_BUY_ZONE",
+      "score": 41.9,
+      "rr": 1.64,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "DGW": {
+      "symbol": "DGW",
+      "price": 34.8,
+      "core_buy": 37.8,
+      "buy_ladder": [
+        37.8,
+        35.6,
+        34.9,
+        33.0
+      ],
+      "sell_ladder": [
+        40.1,
+        42.7,
+        45.0,
+        47.8
+      ],
+      "hard_sl": 30.7,
+      "dist_buy_pct": -8.07,
+      "status": "IN_BUY_ZONE",
+      "score": 45.0,
+      "rr": 2.19,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "DIG": {
+      "symbol": "DIG",
+      "price": 8.1,
+      "core_buy": 9.1,
+      "buy_ladder": [
+        9.1,
+        8.6,
+        8.0,
+        7.5
+      ],
+      "sell_ladder": [
+        9.6,
+        10.0,
+        10.5,
+        11.0
+      ],
+      "hard_sl": 6.7,
+      "dist_buy_pct": -10.99,
+      "status": "IN_BUY_ZONE",
+      "score": 47.1,
+      "rr": 1.4,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "DPM": {
+      "symbol": "DPM",
+      "price": 16.0,
+      "core_buy": 17.7,
+      "buy_ladder": [
+        17.7,
+        17.0,
+        16.1,
+        15.6
+      ],
+      "sell_ladder": [
+        19.3,
+        20.5,
+        21.4,
+        23.0
+      ],
+      "hard_sl": 14.5,
+      "dist_buy_pct": -9.6,
+      "status": "IN_BUY_ZONE",
+      "score": 42.8,
+      "rr": 2.53,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "DSE": {
+      "symbol": "DSE",
+      "price": 18.6,
+      "core_buy": 19.2,
+      "buy_ladder": [
+        19.2,
+        18.8,
+        18.2,
+        17.9
+      ],
+      "sell_ladder": [
+        20.4,
+        20.9,
+        21.3,
+        21.8
+      ],
+      "hard_sl": 16.6,
+      "dist_buy_pct": -3.39,
+      "status": "IN_BUY_ZONE",
+      "score": 53.7,
+      "rr": 1.5,
+      "breakout_score": 22.0,
+      "patterns": [
+        "POCKET_PIVOT"
+      ]
+    },
+    "DXG": {
+      "symbol": "DXG",
+      "price": 9.2,
+      "core_buy": 10.1,
+      "buy_ladder": [
+        10.1,
+        9.7,
+        9.1,
+        8.8
+      ],
+      "sell_ladder": [
+        10.7,
+        11.2,
+        11.6,
+        12.1
+      ],
+      "hard_sl": 8.0,
+      "dist_buy_pct": -8.91,
+      "status": "IN_BUY_ZONE",
+      "score": 52.9,
+      "rr": 1.62,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "EIB": {
+      "symbol": "EIB",
+      "price": 14.2,
+      "core_buy": 15.3,
+      "buy_ladder": [
+        15.3,
+        14.8,
+        14.2,
+        13.7
+      ],
+      "sell_ladder": [
+        16.2,
+        16.6,
+        17.3,
+        17.9
+      ],
+      "hard_sl": 12.7,
+      "dist_buy_pct": -7.52,
+      "status": "IN_BUY_ZONE",
+      "score": 53.0,
+      "rr": 1.59,
+      "breakout_score": 18.0,
+      "patterns": [
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "EVF": {
+      "symbol": "EVF",
+      "price": 10.5,
+      "core_buy": 10.8,
+      "buy_ladder": [
+        10.8,
+        10.4,
+        10.2,
+        9.8
+      ],
+      "sell_ladder": [
+        11.4,
+        11.7,
+        12.3,
+        12.8
+      ],
+      "hard_sl": 9.0,
+      "dist_buy_pct": -2.78,
+      "status": "IN_BUY_ZONE",
+      "score": 63.1,
+      "rr": 1.58,
+      "breakout_score": 82.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "FPT": {
+      "symbol": "FPT",
+      "price": 47.1,
+      "core_buy": 46.6,
+      "buy_ladder": [
+        46.6,
+        45.2,
+        44.5,
+        42.7
+      ],
+      "sell_ladder": [
+        50.1,
+        54.2,
+        58.2,
+        62.3
+      ],
+      "hard_sl": 39.7,
+      "dist_buy_pct": 1.07,
+      "status": "NEAR_BUY_5PCT",
+      "score": 54.8,
+      "rr": 2.52,
+      "breakout_score": 44.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT"
+      ]
+    },
+    "FRT": {
+      "symbol": "FRT",
+      "price": 144.0,
+      "core_buy": 148.3,
+      "buy_ladder": [
+        148.3,
+        143.6,
+        138.1,
+        134.5
+      ],
+      "sell_ladder": [
+        157.2,
+        162.9,
+        166.4,
+        171.0
+      ],
+      "hard_sl": 125.1,
+      "dist_buy_pct": -2.9,
+      "status": "IN_BUY_ZONE",
+      "score": 55.9,
+      "rr": 1.68,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "FTS": {
+      "symbol": "FTS",
+      "price": 17.5,
+      "core_buy": 17.2,
+      "buy_ladder": [
+        17.2,
+        16.5,
+        15.6,
+        15.0
+      ],
+      "sell_ladder": [
+        18.3,
+        18.9,
+        19.8,
+        20.5
+      ],
+      "hard_sl": 14.0,
+      "dist_buy_pct": 1.74,
+      "status": "NEAR_BUY_5PCT",
+      "score": 51.0,
+      "rr": 1.84,
+      "breakout_score": 27.0,
+      "patterns": [
+        "POCKET_PIVOT"
+      ]
+    },
+    "GAS": {
+      "symbol": "GAS",
+      "price": 67.3,
+      "core_buy": 70.6,
+      "buy_ladder": [
+        70.6,
+        68.0,
+        67.0,
+        64.7
+      ],
+      "sell_ladder": [
+        74.8,
+        78.4,
+        81.5,
+        84.9
+      ],
+      "hard_sl": 60.2,
+      "dist_buy_pct": -4.67,
+      "status": "IN_BUY_ZONE",
+      "score": 48.9,
+      "rr": 1.9,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "GEE": {
+      "symbol": "GEE",
+      "price": 64.7,
+      "core_buy": 63.5,
+      "buy_ladder": [
+        63.5,
+        60.6,
+        58.8,
+        56.8
+      ],
+      "sell_ladder": [
+        67.5,
+        70.1,
+        72.9,
+        75.7
+      ],
+      "hard_sl": 52.8,
+      "dist_buy_pct": 1.89,
+      "status": "NEAR_BUY_5PCT",
+      "score": 51.2,
+      "rr": 1.88,
+      "breakout_score": 5.0,
+      "patterns": []
+    },
+    "GEX": {
+      "symbol": "GEX",
+      "price": 16.5,
+      "core_buy": 19.0,
+      "buy_ladder": [
+        19.0,
+        17.9,
+        16.6,
+        15.6
+      ],
+      "sell_ladder": [
+        21.4,
+        22.2,
+        22.8,
+        24.1
+      ],
+      "hard_sl": 14.5,
+      "dist_buy_pct": -13.16,
+      "status": "IN_BUY_ZONE",
+      "score": 45.0,
+      "rr": 2.28,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "GMD": {
+      "symbol": "GMD",
+      "price": 46.5,
+      "core_buy": 49.5,
+      "buy_ladder": [
+        49.5,
+        47.9,
+        46.3,
+        44.7
+      ],
+      "sell_ladder": [
+        52.5,
+        54.2,
+        55.8,
+        57.5
+      ],
+      "hard_sl": 41.6,
+      "dist_buy_pct": -6.06,
+      "status": "IN_BUY_ZONE",
+      "score": 49.7,
+      "rr": 1.67,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "GVR": {
+      "symbol": "GVR",
+      "price": 25.1,
+      "core_buy": 28.1,
+      "buy_ladder": [
+        28.1,
+        26.9,
+        25.6,
+        24.6
+      ],
+      "sell_ladder": [
+        29.8,
+        31.2,
+        32.3,
+        33.5
+      ],
+      "hard_sl": 22.9,
+      "dist_buy_pct": -10.68,
+      "status": "IN_BUY_ZONE",
+      "score": 44.4,
+      "rr": 1.87,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "HAG": {
+      "symbol": "HAG",
+      "price": 13.7,
+      "core_buy": 13.9,
+      "buy_ladder": [
+        13.9,
+        13.6,
+        13.2,
+        13.0
+      ],
+      "sell_ladder": [
+        14.7,
+        15.2,
+        15.6,
+        16.1
+      ],
+      "hard_sl": 12.0,
+      "dist_buy_pct": -1.8,
+      "status": "IN_BUY_ZONE",
+      "score": 61.2,
+      "rr": 1.62,
+      "breakout_score": 22.0,
+      "patterns": [
+        "TTM_SQUEEZE"
+      ]
+    },
+    "HAH": {
+      "symbol": "HAH",
+      "price": 47.0,
+      "core_buy": 45.3,
+      "buy_ladder": [
+        45.3,
+        44.2,
+        43.2,
+        42.2
+      ],
+      "sell_ladder": [
+        48.1,
+        49.8,
+        51.3,
+        52.9
+      ],
+      "hard_sl": 39.2,
+      "dist_buy_pct": 3.75,
+      "status": "NEAR_BUY_5PCT",
+      "score": 53.9,
+      "rr": 1.67,
+      "breakout_score": 5.0,
+      "patterns": []
+    },
+    "HCM": {
+      "symbol": "HCM",
+      "price": 21.9,
+      "core_buy": 22.1,
+      "buy_ladder": [
+        22.1,
+        21.6,
+        21.3,
+        20.7
+      ],
+      "sell_ladder": [
+        23.4,
+        23.9,
+        24.3,
+        24.8
+      ],
+      "hard_sl": 19.3,
+      "dist_buy_pct": -0.68,
+      "status": "IN_BUY_ZONE",
+      "score": 56.5,
+      "rr": 1.4,
+      "breakout_score": 22.0,
+      "patterns": [
+        "TTM_SQUEEZE"
+      ]
+    },
+    "HDB": {
+      "symbol": "HDB",
+      "price": 20.2,
+      "core_buy": 21.0,
+      "buy_ladder": [
+        21.0,
+        20.6,
+        20.1,
+        19.7
+      ],
+      "sell_ladder": [
+        22.4,
+        22.8,
+        23.2,
+        23.7
+      ],
+      "hard_sl": 18.3,
+      "dist_buy_pct": -3.81,
+      "status": "IN_BUY_ZONE",
+      "score": 50.3,
+      "rr": 1.53,
+      "breakout_score": 42.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING"
+      ]
+    },
+    "HDG": {
+      "symbol": "HDG",
+      "price": 14.9,
+      "core_buy": 15.6,
+      "buy_ladder": [
+        15.6,
+        14.9,
+        14.3,
+        13.5
+      ],
+      "sell_ladder": [
+        16.5,
+        17.1,
+        17.8,
+        18.5
+      ],
+      "hard_sl": 12.5,
+      "dist_buy_pct": -4.49,
+      "status": "IN_BUY_ZONE",
+      "score": 54.7,
+      "rr": 1.63,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "HHV": {
+      "symbol": "HHV",
+      "price": 8.0,
+      "core_buy": 8.9,
+      "buy_ladder": [
+        8.9,
+        8.4,
+        8.2,
+        7.8
+      ],
+      "sell_ladder": [
+        9.4,
+        9.9,
+        10.3,
+        10.8
+      ],
+      "hard_sl": 7.0,
+      "dist_buy_pct": -10.0,
+      "status": "IN_BUY_ZONE",
+      "score": 47.9,
+      "rr": 1.58,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "HPG": {
+      "symbol": "HPG",
+      "price": 18.4,
+      "core_buy": 19.9,
+      "buy_ladder": [
+        19.9,
+        19.0,
+        18.6,
+        17.9
+      ],
+      "sell_ladder": [
+        21.1,
+        21.6,
+        22.0,
+        22.5
+      ],
+      "hard_sl": 16.6,
+      "dist_buy_pct": -7.79,
+      "status": "IN_BUY_ZONE",
+      "score": 50.3,
+      "rr": 1.48,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "HSG": {
+      "symbol": "HSG",
+      "price": 9.6,
+      "core_buy": 9.9,
+      "buy_ladder": [
+        9.9,
+        9.5,
+        9.2,
+        9.0
+      ],
+      "sell_ladder": [
+        10.4,
+        10.8,
+        11.4,
+        11.9
+      ],
+      "hard_sl": 8.2,
+      "dist_buy_pct": -2.83,
+      "status": "IN_BUY_ZONE",
+      "score": 53.1,
+      "rr": 1.73,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "HT1": {
+      "symbol": "HT1",
+      "price": 12.1,
+      "core_buy": 12.3,
+      "buy_ladder": [
+        12.3,
+        11.9,
+        11.3,
+        11.0
+      ],
+      "sell_ladder": [
+        12.9,
+        13.5,
+        13.9,
+        14.4
+      ],
+      "hard_sl": 10.1,
+      "dist_buy_pct": -2.03,
+      "status": "IN_BUY_ZONE",
+      "score": 55.2,
+      "rr": 1.57,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "KBC": {
+      "symbol": "KBC",
+      "price": 25.8,
+      "core_buy": 25.5,
+      "buy_ladder": [
+        25.5,
+        25.1,
+        24.8,
+        24.4
+      ],
+      "sell_ladder": [
+        26.9,
+        27.5,
+        27.9,
+        28.4
+      ],
+      "hard_sl": 22.7,
+      "dist_buy_pct": 1.18,
+      "status": "NEAR_BUY_5PCT",
+      "score": 56.4,
+      "rr": 1.27,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "KDC": {
+      "symbol": "KDC",
+      "price": 50.0,
+      "core_buy": 50.2,
+      "buy_ladder": [
+        50.2,
+        49.5,
+        48.8,
+        48.2
+      ],
+      "sell_ladder": [
+        53.2,
+        53.8,
+        54.5,
+        55.1
+      ],
+      "hard_sl": 44.8,
+      "dist_buy_pct": -0.5,
+      "status": "IN_BUY_ZONE",
+      "score": 65.9,
+      "rr": 1.24,
+      "breakout_score": 24.0,
+      "patterns": [
+        "VCP"
+      ]
+    },
+    "KDH": {
+      "symbol": "KDH",
+      "price": 12.2,
+      "core_buy": 13.4,
+      "buy_ladder": [
+        13.4,
+        13.0,
+        12.3,
+        11.7
+      ],
+      "sell_ladder": [
+        14.3,
+        14.7,
+        15.5,
+        16.1
+      ],
+      "hard_sl": 10.8,
+      "dist_buy_pct": -8.96,
+      "status": "IN_BUY_ZONE",
+      "score": 50.1,
+      "rr": 1.59,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "KOS": {
+      "symbol": "KOS",
+      "price": 2.4,
+      "core_buy": 3.5,
+      "buy_ladder": [
+        3.5,
+        3.1,
+        2.6,
+        2.2
+      ],
+      "sell_ladder": [
+        4.7,
+        9.1,
+        14.4,
+        19.6
+      ],
+      "hard_sl": 1.6,
+      "dist_buy_pct": -30.57,
+      "status": "IN_BUY_ZONE",
+      "score": 54.0,
+      "rr": 8.82,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "LPB": {
+      "symbol": "LPB",
+      "price": 31.8,
+      "core_buy": 33.5,
+      "buy_ladder": [
+        33.5,
+        32.5,
+        31.7,
+        30.9
+      ],
+      "sell_ladder": [
+        35.8,
+        39.0,
+        42.3,
+        45.5
+      ],
+      "hard_sl": 28.7,
+      "dist_buy_pct": -5.07,
+      "status": "IN_BUY_ZONE",
+      "score": 49.6,
+      "rr": 2.84,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "MBB": {
+      "symbol": "MBB",
+      "price": 17.2,
+      "core_buy": 18.3,
+      "buy_ladder": [
+        18.3,
+        17.8,
+        17.2,
+        16.7
+      ],
+      "sell_ladder": [
+        19.4,
+        19.9,
+        20.3,
+        20.8
+      ],
+      "hard_sl": 15.5,
+      "dist_buy_pct": -5.74,
+      "status": "IN_BUY_ZONE",
+      "score": 47.9,
+      "rr": 1.42,
+      "breakout_score": 20.0,
+      "patterns": [
+        "WYCKOFF_SPRING"
+      ]
+    },
+    "MCH": {
+      "symbol": "MCH",
+      "price": 118.0,
+      "core_buy": 129.7,
+      "buy_ladder": [
+        129.7,
+        126.0,
+        117.5,
+        113.4
+      ],
+      "sell_ladder": [
+        137.6,
+        141.2,
+        145.0,
+        148.7
+      ],
+      "hard_sl": 105.5,
+      "dist_buy_pct": -9.02,
+      "status": "IN_BUY_ZONE",
+      "score": 46.2,
+      "rr": 1.59,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "MSB": {
+      "symbol": "MSB",
+      "price": 15.8,
+      "core_buy": 15.1,
+      "buy_ladder": [
+        15.1,
+        14.7,
+        14.0,
+        13.5
+      ],
+      "sell_ladder": [
+        16.0,
+        16.3,
+        16.9,
+        17.4
+      ],
+      "hard_sl": 12.5,
+      "dist_buy_pct": 4.97,
+      "status": "NEAR_BUY_5PCT",
+      "score": 58.2,
+      "rr": 1.47,
+      "breakout_score": 52.0,
+      "patterns": [
+        "VCP",
+        "RS_NEW_HIGH"
+      ]
+    },
+    "MSN": {
+      "symbol": "MSN",
+      "price": 61.1,
+      "core_buy": 67.8,
+      "buy_ladder": [
+        67.8,
+        65.1,
+        61.1,
+        58.8
+      ],
+      "sell_ladder": [
+        72.1,
+        73.2,
+        74.6,
+        75.9
+      ],
+      "hard_sl": 54.7,
+      "dist_buy_pct": -9.88,
+      "status": "IN_BUY_ZONE",
+      "score": 46.3,
+      "rr": 1.52,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "MWG": {
+      "symbol": "MWG",
+      "price": 65.0,
+      "core_buy": 69.9,
+      "buy_ladder": [
+        69.9,
+        67.6,
+        65.3,
+        62.9
+      ],
+      "sell_ladder": [
+        74.4,
+        75.9,
+        77.6,
+        79.4
+      ],
+      "hard_sl": 58.5,
+      "dist_buy_pct": -7.01,
+      "status": "IN_BUY_ZONE",
+      "score": 51.1,
+      "rr": 1.53,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "NAB": {
+      "symbol": "NAB",
+      "price": 11.7,
+      "core_buy": 12.3,
+      "buy_ladder": [
+        12.3,
+        12.0,
+        11.6,
+        11.2
+      ],
+      "sell_ladder": [
+        13.0,
+        13.5,
+        13.9,
+        14.4
+      ],
+      "hard_sl": 10.3,
+      "dist_buy_pct": -4.88,
+      "status": "IN_BUY_ZONE",
+      "score": 53.3,
+      "rr": 1.43,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "NKG": {
+      "symbol": "NKG",
+      "price": 10.3,
+      "core_buy": 11.0,
+      "buy_ladder": [
+        11.0,
+        10.6,
+        10.1,
+        9.6
+      ],
+      "sell_ladder": [
+        11.7,
+        12.0,
+        12.5,
+        13.1
+      ],
+      "hard_sl": 8.8,
+      "dist_buy_pct": -6.36,
+      "status": "IN_BUY_ZONE",
+      "score": 49.6,
+      "rr": 1.57,
+      "breakout_score": 42.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING"
+      ]
+    },
+    "NLG": {
+      "symbol": "NLG",
+      "price": 17.6,
+      "core_buy": 20.4,
+      "buy_ladder": [
+        20.4,
+        19.2,
+        18.1,
+        16.9
+      ],
+      "sell_ladder": [
+        22.0,
+        22.4,
+        23.7,
+        24.7
+      ],
+      "hard_sl": 15.7,
+      "dist_buy_pct": -13.73,
+      "status": "IN_BUY_ZONE",
+      "score": 47.1,
+      "rr": 1.81,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "NT2": {
+      "symbol": "NT2",
+      "price": 22.8,
+      "core_buy": 22.6,
+      "buy_ladder": [
+        22.6,
+        22.0,
+        21.7,
+        20.9
+      ],
+      "sell_ladder": [
+        24.0,
+        24.6,
+        25.1,
+        25.7
+      ],
+      "hard_sl": 19.4,
+      "dist_buy_pct": 0.66,
+      "status": "NEAR_BUY_5PCT",
+      "score": 51.9,
+      "rr": 1.39,
+      "breakout_score": 25.0,
+      "patterns": [
+        "WYCKOFF_SPRING"
+      ]
+    },
+    "NVL": {
+      "symbol": "NVL",
+      "price": 9.1,
+      "core_buy": 10.0,
+      "buy_ladder": [
+        10.0,
+        9.6,
+        9.1,
+        8.7
+      ],
+      "sell_ladder": [
+        10.6,
+        11.1,
+        11.5,
+        12.0
+      ],
+      "hard_sl": 7.9,
+      "dist_buy_pct": -8.6,
+      "status": "IN_BUY_ZONE",
+      "score": 52.3,
+      "rr": 1.62,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "OCB": {
+      "symbol": "OCB",
+      "price": 10.2,
+      "core_buy": 10.2,
+      "buy_ladder": [
+        10.2,
+        9.9,
+        9.5,
+        9.2
+      ],
+      "sell_ladder": [
+        10.7,
+        11.3,
+        11.7,
+        12.2
+      ],
+      "hard_sl": 8.4,
+      "dist_buy_pct": 0.0,
+      "status": "IN_BUY_ZONE",
+      "score": 48.7,
+      "rr": 1.58,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PAN": {
+      "symbol": "PAN",
+      "price": 16.4,
+      "core_buy": 16.4,
+      "buy_ladder": [
+        16.4,
+        15.8,
+        15.4,
+        14.7
+      ],
+      "sell_ladder": [
+        17.4,
+        18.2,
+        18.5,
+        19.1
+      ],
+      "hard_sl": 13.7,
+      "dist_buy_pct": 0.0,
+      "status": "IN_BUY_ZONE",
+      "score": 54.4,
+      "rr": 1.76,
+      "breakout_score": 23.0,
+      "patterns": [
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "PC1": {
+      "symbol": "PC1",
+      "price": 16.5,
+      "core_buy": 16.7,
+      "buy_ladder": [
+        16.7,
+        16.1,
+        15.6,
+        15.2
+      ],
+      "sell_ladder": [
+        17.7,
+        18.2,
+        18.7,
+        19.2
+      ],
+      "hard_sl": 14.1,
+      "dist_buy_pct": -1.2,
+      "status": "IN_BUY_ZONE",
+      "score": 53.1,
+      "rr": 1.59,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PDR": {
+      "symbol": "PDR",
+      "price": 9.4,
+      "core_buy": 10.8,
+      "buy_ladder": [
+        10.8,
+        10.2,
+        9.5,
+        8.9
+      ],
+      "sell_ladder": [
+        11.5,
+        11.9,
+        12.3,
+        12.8
+      ],
+      "hard_sl": 8.1,
+      "dist_buy_pct": -12.96,
+      "status": "IN_BUY_ZONE",
+      "score": 52.2,
+      "rr": 1.56,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PHR": {
+      "symbol": "PHR",
+      "price": 25.8,
+      "core_buy": 27.8,
+      "buy_ladder": [
+        27.8,
+        26.8,
+        25.8,
+        24.7
+      ],
+      "sell_ladder": [
+        29.5,
+        31.0,
+        32.5,
+        33.9
+      ],
+      "hard_sl": 23.0,
+      "dist_buy_pct": -7.19,
+      "status": "IN_BUY_ZONE",
+      "score": 48.8,
+      "rr": 1.97,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PLX": {
+      "symbol": "PLX",
+      "price": 25.9,
+      "core_buy": 29.9,
+      "buy_ladder": [
+        29.9,
+        28.4,
+        26.8,
+        25.3
+      ],
+      "sell_ladder": [
+        33.2,
+        34.7,
+        35.6,
+        37.6
+      ],
+      "hard_sl": 23.5,
+      "dist_buy_pct": -13.55,
+      "status": "IN_BUY_ZONE",
+      "score": 41.8,
+      "rr": 2.22,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PNJ": {
+      "symbol": "PNJ",
+      "price": 12.1,
+      "core_buy": 14.3,
+      "buy_ladder": [
+        14.3,
+        12.8,
+        11.7,
+        10.7
+      ],
+      "sell_ladder": [
+        15.4,
+        20.4,
+        25.5,
+        30.7
+      ],
+      "hard_sl": 9.8,
+      "dist_buy_pct": -15.73,
+      "status": "IN_BUY_ZONE",
+      "score": 53.4,
+      "rr": 4.96,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "POW": {
+      "symbol": "POW",
+      "price": 12.4,
+      "core_buy": 12.7,
+      "buy_ladder": [
+        12.7,
+        12.3,
+        12.1,
+        11.7
+      ],
+      "sell_ladder": [
+        13.5,
+        14.0,
+        14.4,
+        14.9
+      ],
+      "hard_sl": 10.8,
+      "dist_buy_pct": -2.36,
+      "status": "IN_BUY_ZONE",
+      "score": 54.2,
+      "rr": 1.62,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PVD": {
+      "symbol": "PVD",
+      "price": 14.9,
+      "core_buy": 16.2,
+      "buy_ladder": [
+        16.2,
+        15.6,
+        15.0,
+        14.3
+      ],
+      "sell_ladder": [
+        17.1,
+        17.8,
+        18.3,
+        18.9
+      ],
+      "hard_sl": 13.3,
+      "dist_buy_pct": -7.72,
+      "status": "IN_BUY_ZONE",
+      "score": 45.6,
+      "rr": 1.67,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "PVT": {
+      "symbol": "PVT",
+      "price": 17.6,
+      "core_buy": 18.5,
+      "buy_ladder": [
+        18.5,
+        17.8,
+        17.2,
+        16.5
+      ],
+      "sell_ladder": [
+        20.5,
+        22.2,
+        23.3,
+        25.6
+      ],
+      "hard_sl": 15.3,
+      "dist_buy_pct": -5.14,
+      "status": "IN_BUY_ZONE",
+      "score": 52.4,
+      "rr": 2.85,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "REE": {
+      "symbol": "REE",
+      "price": 43.0,
+      "core_buy": 44.5,
+      "buy_ladder": [
+        44.5,
+        43.7,
+        42.8,
+        42.1
+      ],
+      "sell_ladder": [
+        47.1,
+        48.1,
+        49.0,
+        49.9
+      ],
+      "hard_sl": 39.2,
+      "dist_buy_pct": -3.37,
+      "status": "IN_BUY_ZONE",
+      "score": 49.6,
+      "rr": 1.41,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SAB": {
+      "symbol": "SAB",
+      "price": 43.9,
+      "core_buy": 41.0,
+      "buy_ladder": [
+        41.0,
+        39.9,
+        39.0,
+        38.0
+      ],
+      "sell_ladder": [
+        44.5,
+        45.5,
+        46.5,
+        47.5
+      ],
+      "hard_sl": 35.3,
+      "dist_buy_pct": 7.07,
+      "status": "NEAR_SELL_5PCT",
+      "score": 52.7,
+      "rr": 1.77,
+      "breakout_score": 50.0,
+      "patterns": [
+        "POCKET_PIVOT",
+        "RS_NEW_HIGH"
+      ]
+    },
+    "SBT": {
+      "symbol": "SBT",
+      "price": 21.3,
+      "core_buy": 20.3,
+      "buy_ladder": [
+        20.3,
+        20.0,
+        19.6,
+        19.3
+      ],
+      "sell_ladder": [
+        21.7,
+        22.2,
+        22.6,
+        23.1
+      ],
+      "hard_sl": 17.9,
+      "dist_buy_pct": 4.93,
+      "status": "NEAR_BUY_5PCT",
+      "score": 61.8,
+      "rr": 1.5,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SHB": {
+      "symbol": "SHB",
+      "price": 10.2,
+      "core_buy": 10.3,
+      "buy_ladder": [
+        10.3,
+        10.1,
+        9.8,
+        9.4
+      ],
+      "sell_ladder": [
+        10.9,
+        11.4,
+        11.8,
+        12.3
+      ],
+      "hard_sl": 8.6,
+      "dist_buy_pct": -0.97,
+      "status": "IN_BUY_ZONE",
+      "score": 59.8,
+      "rr": 1.5,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SIP": {
+      "symbol": "SIP",
+      "price": 42.0,
+      "core_buy": 42.5,
+      "buy_ladder": [
+        42.5,
+        41.9,
+        41.2,
+        40.7
+      ],
+      "sell_ladder": [
+        45.1,
+        45.7,
+        46.4,
+        47.0
+      ],
+      "hard_sl": 37.9,
+      "dist_buy_pct": -1.29,
+      "status": "IN_BUY_ZONE",
+      "score": 56.1,
+      "rr": 1.34,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SJS": {
+      "symbol": "SJS",
+      "price": 31.8,
+      "core_buy": 32.5,
+      "buy_ladder": [
+        32.5,
+        31.5,
+        30.4,
+        29.8
+      ],
+      "sell_ladder": [
+        34.5,
+        35.5,
+        36.6,
+        37.6
+      ],
+      "hard_sl": 27.7,
+      "dist_buy_pct": -2.15,
+      "status": "IN_BUY_ZONE",
+      "score": 61.9,
+      "rr": 1.74,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SSB": {
+      "symbol": "SSB",
+      "price": 14.4,
+      "core_buy": 15.2,
+      "buy_ladder": [
+        15.2,
+        14.8,
+        14.3,
+        13.7
+      ],
+      "sell_ladder": [
+        16.2,
+        17.1,
+        18.1,
+        19.1
+      ],
+      "hard_sl": 12.7,
+      "dist_buy_pct": -5.26,
+      "status": "IN_BUY_ZONE",
+      "score": 51.6,
+      "rr": 1.94,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "SSI": {
+      "symbol": "SSI",
+      "price": 16.9,
+      "core_buy": 18.7,
+      "buy_ladder": [
+        18.7,
+        17.9,
+        17.1,
+        16.6
+      ],
+      "sell_ladder": [
+        19.9,
+        20.3,
+        20.7,
+        21.2
+      ],
+      "hard_sl": 15.4,
+      "dist_buy_pct": -9.63,
+      "status": "IN_BUY_ZONE",
+      "score": 45.9,
+      "rr": 1.6,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "STB": {
+      "symbol": "STB",
+      "price": 68.0,
+      "core_buy": 68.5,
+      "buy_ladder": [
+        68.5,
+        66.5,
+        65.5,
+        63.9
+      ],
+      "sell_ladder": [
+        72.8,
+        74.7,
+        75.7,
+        77.2
+      ],
+      "hard_sl": 59.4,
+      "dist_buy_pct": -0.73,
+      "status": "IN_BUY_ZONE",
+      "score": 49.0,
+      "rr": 1.51,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "TAL": {
+      "symbol": "TAL",
+      "price": 24.1,
+      "core_buy": 22.8,
+      "buy_ladder": [
+        22.8,
+        22.2,
+        21.1,
+        20.2
+      ],
+      "sell_ladder": [
+        24.8,
+        25.4,
+        26.5,
+        27.4
+      ],
+      "hard_sl": 18.8,
+      "dist_buy_pct": 5.48,
+      "status": "NEAR_SELL_5PCT",
+      "score": 61.7,
+      "rr": 1.81,
+      "breakout_score": 100.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "POCKET_PIVOT",
+        "WYCKOFF_SPRING",
+        "RS_NEW_HIGH",
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "TCB": {
+      "symbol": "TCB",
+      "price": 18.3,
+      "core_buy": 20.7,
+      "buy_ladder": [
+        20.7,
+        19.7,
+        18.6,
+        17.9
+      ],
+      "sell_ladder": [
+        21.8,
+        22.3,
+        22.8,
+        23.3
+      ],
+      "hard_sl": 16.6,
+      "dist_buy_pct": -11.59,
+      "status": "IN_BUY_ZONE",
+      "score": 45.8,
+      "rr": 1.5,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "TCH": {
+      "symbol": "TCH",
+      "price": 10.7,
+      "core_buy": 11.9,
+      "buy_ladder": [
+        11.9,
+        11.3,
+        10.6,
+        10.1
+      ],
+      "sell_ladder": [
+        12.7,
+        13.0,
+        13.5,
+        14.0
+      ],
+      "hard_sl": 9.2,
+      "dist_buy_pct": -10.5,
+      "status": "IN_BUY_ZONE",
+      "score": 50.7,
+      "rr": 1.56,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "TCX": {
+      "symbol": "TCX",
+      "price": 22.9,
+      "core_buy": 27.5,
+      "buy_ladder": [
+        27.5,
+        26.2,
+        24.0,
+        22.0
+      ],
+      "sell_ladder": [
+        29.3,
+        30.1,
+        31.0,
+        31.9
+      ],
+      "hard_sl": 20.5,
+      "dist_buy_pct": -16.91,
+      "status": "IN_BUY_ZONE",
+      "score": 45.5,
+      "rr": 1.55,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "TPB": {
+      "symbol": "TPB",
+      "price": 11.6,
+      "core_buy": 12.1,
+      "buy_ladder": [
+        12.1,
+        11.7,
+        11.4,
+        11.2
+      ],
+      "sell_ladder": [
+        12.8,
+        13.3,
+        13.7,
+        14.2
+      ],
+      "hard_sl": 10.3,
+      "dist_buy_pct": -4.13,
+      "status": "IN_BUY_ZONE",
+      "score": 53.7,
+      "rr": 1.67,
+      "breakout_score": 18.0,
+      "patterns": [
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "VCB": {
+      "symbol": "VCB",
+      "price": 44.0,
+      "core_buy": 49.0,
+      "buy_ladder": [
+        49.0,
+        47.0,
+        44.5,
+        43.1
+      ],
+      "sell_ladder": [
+        53.6,
+        55.2,
+        56.5,
+        58.3
+      ],
+      "hard_sl": 40.1,
+      "dist_buy_pct": -10.31,
+      "status": "IN_BUY_ZONE",
+      "score": 45.9,
+      "rr": 2.0,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VCG": {
+      "symbol": "VCG",
+      "price": 11.8,
+      "core_buy": 13.6,
+      "buy_ladder": [
+        13.6,
+        12.9,
+        12.1,
+        11.5
+      ],
+      "sell_ladder": [
+        14.5,
+        14.9,
+        15.3,
+        15.8
+      ],
+      "hard_sl": 10.6,
+      "dist_buy_pct": -13.24,
+      "status": "IN_BUY_ZONE",
+      "score": 47.4,
+      "rr": 1.71,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VCI": {
+      "symbol": "VCI",
+      "price": 15.7,
+      "core_buy": 18.2,
+      "buy_ladder": [
+        18.2,
+        17.1,
+        16.2,
+        15.2
+      ],
+      "sell_ladder": [
+        19.3,
+        19.9,
+        20.4,
+        21.0
+      ],
+      "hard_sl": 14.1,
+      "dist_buy_pct": -13.74,
+      "status": "IN_BUY_ZONE",
+      "score": 44.5,
+      "rr": 1.65,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VCK": {
+      "symbol": "VCK",
+      "price": 25.2,
+      "core_buy": 25.2,
+      "buy_ladder": [
+        25.2,
+        25.0,
+        24.4,
+        24.2
+      ],
+      "sell_ladder": [
+        26.9,
+        27.8,
+        28.2,
+        28.9
+      ],
+      "hard_sl": 22.5,
+      "dist_buy_pct": 0.0,
+      "status": "IN_BUY_ZONE",
+      "score": 52.6,
+      "rr": 1.62,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VGC": {
+      "symbol": "VGC",
+      "price": 37.5,
+      "core_buy": 38.7,
+      "buy_ladder": [
+        38.7,
+        37.8,
+        36.8,
+        36.0
+      ],
+      "sell_ladder": [
+        41.0,
+        43.4,
+        44.5,
+        46.3
+      ],
+      "hard_sl": 33.5,
+      "dist_buy_pct": -3.23,
+      "status": "IN_BUY_ZONE",
+      "score": 53.0,
+      "rr": 1.92,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VHC": {
+      "symbol": "VHC",
+      "price": 44.2,
+      "core_buy": 45.6,
+      "buy_ladder": [
+        45.6,
+        43.8,
+        42.3,
+        40.6
+      ],
+      "sell_ladder": [
+        48.3,
+        49.5,
+        50.8,
+        52.0
+      ],
+      "hard_sl": 37.8,
+      "dist_buy_pct": -3.07,
+      "status": "IN_BUY_ZONE",
+      "score": 51.3,
+      "rr": 1.55,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VHM": {
+      "symbol": "VHM",
+      "price": 50.5,
+      "core_buy": 57.5,
+      "buy_ladder": [
+        57.5,
+        54.8,
+        52.1,
+        49.4
+      ],
+      "sell_ladder": [
+        61.2,
+        64.5,
+        66.9,
+        69.8
+      ],
+      "hard_sl": 45.9,
+      "dist_buy_pct": -12.17,
+      "status": "IN_BUY_ZONE",
+      "score": 42.6,
+      "rr": 1.9,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VIB": {
+      "symbol": "VIB",
+      "price": 12.9,
+      "core_buy": 13.1,
+      "buy_ladder": [
+        13.1,
+        12.8,
+        12.5,
+        12.1
+      ],
+      "sell_ladder": [
+        13.9,
+        14.4,
+        14.8,
+        15.3
+      ],
+      "hard_sl": 11.2,
+      "dist_buy_pct": -1.15,
+      "status": "IN_BUY_ZONE",
+      "score": 55.1,
+      "rr": 1.62,
+      "breakout_score": 20.0,
+      "patterns": [
+        "WYCKOFF_SPRING"
+      ]
+    },
+    "VIC": {
+      "symbol": "VIC",
+      "price": 236.8,
+      "core_buy": 240.7,
+      "buy_ladder": [
+        240.7,
+        234.5,
+        227.0,
+        221.5
+      ],
+      "sell_ladder": [
+        255.1,
+        259.8,
+        264.4,
+        269.1
+      ],
+      "hard_sl": 206.0,
+      "dist_buy_pct": -1.62,
+      "status": "IN_BUY_ZONE",
+      "score": 57.5,
+      "rr": 1.43,
+      "breakout_score": 24.0,
+      "patterns": [
+        "VCP"
+      ]
+    },
+    "VIX": {
+      "symbol": "VIX",
+      "price": 10.9,
+      "core_buy": 11.7,
+      "buy_ladder": [
+        11.7,
+        11.4,
+        10.8,
+        10.5
+      ],
+      "sell_ladder": [
+        12.4,
+        12.9,
+        13.3,
+        13.8
+      ],
+      "hard_sl": 9.6,
+      "dist_buy_pct": -6.41,
+      "status": "IN_BUY_ZONE",
+      "score": 47.5,
+      "rr": 1.5,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VJC": {
+      "symbol": "VJC",
+      "price": 139.8,
+      "core_buy": 134.3,
+      "buy_ladder": [
+        134.3,
+        131.5,
+        127.7,
+        124.3
+      ],
+      "sell_ladder": [
+        142.4,
+        145.8,
+        149.3,
+        152.7
+      ],
+      "hard_sl": 115.6,
+      "dist_buy_pct": 4.1,
+      "status": "NEAR_BUY_5PCT",
+      "score": 50.3,
+      "rr": 1.48,
+      "breakout_score": 50.0,
+      "patterns": [
+        "TTM_SQUEEZE",
+        "RS_NEW_HIGH"
+      ]
+    },
+    "VND": {
+      "symbol": "VND",
+      "price": 11.9,
+      "core_buy": 13.2,
+      "buy_ladder": [
+        13.2,
+        12.8,
+        12.2,
+        11.7
+      ],
+      "sell_ladder": [
+        14.0,
+        14.5,
+        14.9,
+        15.4
+      ],
+      "hard_sl": 10.8,
+      "dist_buy_pct": -9.85,
+      "status": "IN_BUY_ZONE",
+      "score": 47.0,
+      "rr": 1.6,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VNM": {
+      "symbol": "VNM",
+      "price": 53.2,
+      "core_buy": 52.1,
+      "buy_ladder": [
+        52.1,
+        51.1,
+        49.8,
+        49.2
+      ],
+      "sell_ladder": [
+        55.2,
+        56.2,
+        57.1,
+        58.1
+      ],
+      "hard_sl": 45.8,
+      "dist_buy_pct": 2.11,
+      "status": "NEAR_BUY_5PCT",
+      "score": 58.5,
+      "rr": 1.42,
+      "breakout_score": 10.0,
+      "patterns": []
+    },
+    "VPB": {
+      "symbol": "VPB",
+      "price": 18.0,
+      "core_buy": 20.1,
+      "buy_ladder": [
+        20.1,
+        19.3,
+        18.3,
+        17.6
+      ],
+      "sell_ladder": [
+        22.0,
+        22.8,
+        23.5,
+        24.5
+      ],
+      "hard_sl": 16.4,
+      "dist_buy_pct": -10.45,
+      "status": "IN_BUY_ZONE",
+      "score": 42.5,
+      "rr": 2.14,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VPI": {
+      "symbol": "VPI",
+      "price": 61.8,
+      "core_buy": 60.5,
+      "buy_ladder": [
+        60.5,
+        56.9,
+        52.7,
+        50.6
+      ],
+      "sell_ladder": [
+        64.4,
+        66.0,
+        67.2,
+        68.8
+      ],
+      "hard_sl": 47.1,
+      "dist_buy_pct": 2.15,
+      "status": "NEAR_BUY_5PCT",
+      "score": 62.0,
+      "rr": 1.72,
+      "breakout_score": 28.0,
+      "patterns": [
+        "RS_NEW_HIGH"
+      ]
+    },
+    "VPL": {
+      "symbol": "VPL",
+      "price": 91.1,
+      "core_buy": 91.0,
+      "buy_ladder": [
+        91.0,
+        87.5,
+        81.1,
+        77.9
+      ],
+      "sell_ladder": [
+        96.5,
+        99.4,
+        102.4,
+        105.3
+      ],
+      "hard_sl": 72.4,
+      "dist_buy_pct": 0.11,
+      "status": "NEAR_BUY_5PCT",
+      "score": 59.2,
+      "rr": 1.67,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VPX": {
+      "symbol": "VPX",
+      "price": 12.8,
+      "core_buy": 14.6,
+      "buy_ladder": [
+        14.6,
+        13.9,
+        13.1,
+        12.6
+      ],
+      "sell_ladder": [
+        15.7,
+        16.3,
+        17.1,
+        17.8
+      ],
+      "hard_sl": 11.7,
+      "dist_buy_pct": -12.33,
+      "status": "IN_BUY_ZONE",
+      "score": 44.3,
+      "rr": 2.0,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VRE": {
+      "symbol": "VRE",
+      "price": 22.2,
+      "core_buy": 23.0,
+      "buy_ladder": [
+        23.0,
+        22.1,
+        21.3,
+        20.5
+      ],
+      "sell_ladder": [
+        24.4,
+        25.1,
+        25.9,
+        26.6
+      ],
+      "hard_sl": 19.1,
+      "dist_buy_pct": -3.26,
+      "status": "IN_BUY_ZONE",
+      "score": 57.1,
+      "rr": 1.71,
+      "breakout_score": 18.0,
+      "patterns": [
+        "FOREIGN_ACCUM"
+      ]
+    },
+    "VSC": {
+      "symbol": "VSC",
+      "price": 10.3,
+      "core_buy": 12.1,
+      "buy_ladder": [
+        12.1,
+        11.3,
+        10.6,
+        10.1
+      ],
+      "sell_ladder": [
+        12.8,
+        13.5,
+        14.3,
+        15.1
+      ],
+      "hard_sl": 9.2,
+      "dist_buy_pct": -14.46,
+      "status": "IN_BUY_ZONE",
+      "score": 44.6,
+      "rr": 2.0,
+      "breakout_score": 0.0,
+      "patterns": []
+    },
+    "VTP": {
+      "symbol": "VTP",
+      "price": 36.5,
+      "core_buy": 41.8,
+      "buy_ladder": [
+        41.8,
+        39.5,
+        37.6,
+        35.0
+      ],
+      "sell_ladder": [
+        44.4,
+        47.5,
+        50.3,
+        53.2
+      ],
+      "hard_sl": 32.6,
+      "dist_buy_pct": -12.68,
+      "status": "IN_BUY_ZONE",
+      "score": 41.6,
+      "rr": 2.11,
+      "breakout_score": 0.0,
+      "patterns": []
+    }
+  }
+}
